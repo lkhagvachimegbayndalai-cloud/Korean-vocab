@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Солонгос үгийн дасгал</title>
+<meta name="claude:search" content="Солонгос–монгол үгийн сонгох, бичих дасгал. Цаг агаар, цаг хугацааны хичээлийн үгсийг хариугаа шууд шалгаж давтана.">
+<style>
+:root{--bg:#eef4f7;--card:#fff;--ink:#17324d;--mute:#587089;--line:#c6d6e0;--acc:#1f5fa8;--ok:#1d7a4f;--no:#b3362c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c29;--card:#182a3b;--ink:#e6eff6;--mute:#9db3c6;--line:#32495f;--acc:#7db6f5;--ok:#63d09b;--no:#ff8c80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c29;--card:#182a3b;--ink:#e6eff6;--mute:#9db3c6;--line:#32495f;--acc:#7db6f5;--ok:#63d09b;--no:#ff8c80;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:1.35rem;margin:0 0 12px}
+.row{display:flex;gap:6px;margin-bottom:8px}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px;min-width:0}
+.row button{flex:1;padding:8px 4px;font-size:.9rem}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+#q{font-size:2rem;font-weight:700;text-align:center;padding:30px 8px;margin:10px 0;background:var(--card);border-radius:18px;overflow-wrap:anywhere}
+#a{display:grid;gap:8px}
+input{width:100%;box-sizing:border-box;font-size:1.15rem}
+.ok{border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.no{border-color:var(--no)!important;color:var(--no)!important}
+#f{min-height:3em;font-weight:600;margin:12px 0}
+#s{color:var(--mute);display:flex;justify-content:space-between}
+.go{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700;width:100%}
+</style></head><body><main>
+<h1>Солонгос үгийн дасгал</h1>
+<div class="row" id="l"></div><div class="row" id="m"></div><div class="row" id="d"></div>
+<div id="s"></div><div id="q"></div><div id="a"></div><div id="f" aria-live="polite"></div>
+<button class="go" id="n">Дараагийн үг</button>
+</main>
+<script>
+const W=`날씨=цаг агаар;어때요?=ямар байна?;일기 예보=цаг агаарын мэдээ;영하=хасах градус;영상=нэмэх градус;눈이 오다=цас орох;비가 오다=бороо орох;바람이 불다=салхи үлээх, салхи салхилах;맑다=цэлмэг байх;따뜻하다=дулаахан байх;흐리다=бүрхэг байх;시원하다=сэрүүхэн байх;계절=улирал;봄=хавар;여름=зун;가을=намар;겨울=өвөл;춥다=хүйтэн байх;덥다=халуун байх;어렵다=хэцүү байх;쉽다=амархан байх;무겁다=хүнд байх;가볍다=хөнгөн байх;맵다=халуун ногоотой байх;무섭다=аймшигтай байх;귀엽다=өхөөрдөм байх;테니스장=теннисний талбай;스키장=цанын бааз;강원도=Канвон муж;서울=Сөүл;인사동=Инса дүүрэг;방콕=Бангкок;처음=анх удаа;방학=амралт (сургуулийн);하늘=тэнгэр;강아지=гөлөг;시험=шалгалт;문제=асуудал;층=давхар;회=түүхий загас;켜다=асаах;앉다=суух;나가다=гарах;심심하다=уйтгартай;예쁘다=хөөрхөн;좀 이따=хэсэг байж байгаад, жаахан байж байгаад;아까=түрүүхэн;계속=үргэлжлэн, байнга;잘=сайн
+|일어나다=босох;화장하다=нүүр будах;요리하다=хоол хийх;세수하다=нүүрээ угаах;샤워하다=шүршүүрт орох;회의하다=хурал хийх;이야기하다=ярих, ярилцах;옷을 입다=хувцас өмсөх;이를 닦다=шүдээ угаах;여행하다=аялах;축구하다=хөлбөмбөг тоглох;수영하다=сэлэх;농구하다=сагсан бөмбөг тоглох;야구하다=бейсбол тоглох;테니스를 치다=теннис тоглох;골프를 치다=гольф тоглох;수업이 끝나다=хичээл дуусах;시험이 끝나다=шалгалт дуусах;캠핑을 하다=кемп хийх;축하하다=баяр хүргэх;말하다=хэлэх, ярих;빌리다=түрээслэх, зээлэх;맞다=таарах, тохирох;많다=олон;적다=цөөн;싫다=дургүй;똑똑하다=ухаантай;힘들다=хэцүү байх;피곤하다=ядрах;일찍=эрт;늦게=оройтох, орой;빨리=хурдан;천천히=аажмаар, удаанаар;조금=бага зэрэг;많이=их;정말=үнэхээр;아직=хараахан;자주=дандаа, байн байн;먼저=эхлээд, түрүүлж;나중에=дараа;번=удаа;쯤=орчим, орчимдоо;요즘=сүүлийн үед;밤=шөнө;낮=өдөр;근처=ойролцоо;요가=иога;수업=хичээл;생활=амьдрал;세일=хямдрал`.split('|').map((g,i)=>g.trim().split(';').map(p=>{const[k,m]=p.split('=');return{k,m,l:i}}));
+const $=i=>document.getElementById(i),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let les=0,mode=0,dir=0,list,i,ok,done,wrong,answered;
+const all=W.flat(),norm=s=>s.normalize('NFC').toLowerCase().replace(/[\s?.!]/g,'');
+const parts=w=>w.m.split(', ').map(norm);
+const same=(a,b)=>parts(a).some(x=>parts(b).includes(x));
+function bar(id,names,get,set){$(id).innerHTML='';names.forEach((t,n)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',get()==n);b.onclick=()=>{set(n);init()};$(id).append(b)})}
+function init(words){
+bar('l',['Цаг агаар','Цаг хугацаа','Бүгд'],()=>les,n=>les=n);
+bar('m',['Сонгох','Бичих'],()=>mode,n=>mode=n);
+bar('d',['Солонгос → монгол','Монгол → солонгос'],()=>dir,n=>dir=n);
+list=mix(words||(les<2?W[les]:all));i=ok=done=0;wrong=[];show()}
+function score(){$('s').innerHTML=`<span>${Math.min(i+1,list.length)} / ${list.length}</span><span>Зөв: ${ok}, буруу: ${done-ok}</span>`}
+function show(){
+answered=false;$('a').innerHTML='';$('f').textContent='';$('n').textContent='Алгасах';score();
+if(i>=list.length){$('q').textContent=`${ok} / ${list.length} зөв`;$('n').textContent=wrong.length?`Алдсан ${wrong.length} үгээ давтах`:'Дахин эхлэх';return}
+const w=list[i],ans=dir?w.k:w.m;$('q').textContent=dir?w.m:w.k;
+if(!mode){const o=mix(all.filter(x=>x.k!=w.k&&x.l==w.l&&!same(x,w))).slice(0,3);
+mix([w,...o]).forEach(x=>{const b=document.createElement('button');b.textContent=dir?x.k:x.m;b.onclick=()=>{if(answered)return;const good=x===w;b.className=good?'ok':'no';[...$('a').children].forEach(c=>{if(c.textContent===ans)c.className='ok'});mark(good,w)};$('a').append(b)})}
+else{const f=document.createElement('form');f.innerHTML=`<input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Хариулт" placeholder="${dir?'Солонгосоор бичнэ үү':'Монголоор бичнэ үү'}"><button class="go" style="margin-top:8px">Шалгах</button>`;
+$('a').append(f);const t=f.querySelector('input');t.focus();
+f.onsubmit=e=>{e.preventDefault();const v=norm(t.value);if(answered||!v)return;
+const bare=s=>s.replace(/байх$/,'');
+const good=dir?all.some(x=>norm(x.k)===v&&(x===w||same(x,w))):[w.m,...w.m.split(', ')].some(a=>bare(norm(a.replace(/\(.*\)/,'')))===bare(v)||norm(a)===v);
+t.className=good?'ok':'no';t.readOnly=true;mark(good,w)}}}
+function mark(good,w){answered=true;done++;if(good)ok++;else wrong.push(w);
+$('f').textContent=(good?'✓ Зөв! ':'✗ Буруу. ')+w.k+' = '+w.m;$('f').className=good?'ok':'no';$('n').textContent='Дараагийн үг';score()}
+$('n').onclick=()=>{if(i>=list.length)return init(wrong.length?wrong:null);if(!answered){done++;wrong.push(list[i])}i++;show()};
+init();
+</script></body></html>
