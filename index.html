@@ -59,4 +59,5 @@ function mark(good,w){answered=true;done++;if(good)ok++;else wrong.push(w);
 $('f').textContent=(good?'✓ Зөв! ':'✗ Буруу. ')+w.k+' = '+w.m;$('f').className=good?'ok':'no';$('n').textContent='Дараагийн үг';score()}
 $('n').onclick=()=>{if(i>=list.length)return init(wrong.length?wrong:null);if(!answered){done++;wrong.push(list[i])}i++;show()};
 init();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
