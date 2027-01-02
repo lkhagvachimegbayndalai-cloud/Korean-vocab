@@ -46,6 +46,7 @@ function el(t,txt,fn,c){const e=document.createElement(t);e.textContent=txt;if(f
 function page(title,up){$('v').innerHTML='';if(up)el('button','← Буцах',up);el('h1',title);scrollTo(0,0)}
 function best(k){try{return localStorage.getItem('b:'+k)}catch(e){return null}}
 function home(){page('Солонгос хэлний дасгал');
+el('button','🎧 Унших эх (сонсох)',()=>location.href='reader.html','card');
 el('button','📚 Үгс · 10 багц',words,'card');
 el('button','✏️ Дүрэм · '+G.length+' тест',()=>sets('Дүрэм',chunk(G,20).map((a,n)=>['Дүрэм '+(n*20+1)+'–'+(n*20+a.length),a]),'g',home),'card');
 el('button','🧩 Өгүүлбэрт үг оруулах',()=>sets('Өгүүлбэр',sent.flatMap((a,n)=>chunk(a,12).map((c,j)=>[(n+1)+'. '+N[n]+(a.length>12?' '+(j+1):''),c])),'s',home),'card');
