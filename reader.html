@@ -16,7 +16,7 @@ const lines=body.split('\n'),heads=lines.map((l,i)=>l.includes('· Нэр:')?i:-
 return heads.map((h,n)=>{const chunk=lines.slice(h+1,n+1<heads.length?heads[n+1]-1:lines.length).join('\n');
 const [text,rest]=chunk.split(/\n\d+-A\./),[a,r2]=rest.split(/\n\d+-B\./),[b,c]=r2.split(/\n\d+-C\./);
 return{title:lines[h-1],text:join(text),
-a:items(a).map(q=>{const p=q.split(/(?<![A-Za-z])([A-D])\.\s/),o={};for(let i=1;i<p.length;i+=2)o[p[i]]=p[i+1].trim();return{q:join(p[0]),o}}),
+a:items(a).map(q=>{const p=q.split(/\b([A-D])\.\s/),o={};for(let i=1;i<p.length;i+=2)o[p[i]]=p[i+1].trim();return{q:join(p[0]),o}}),
 bank:b.split('\n').find(l=>l.includes('·')).split('·').map(x=>x.trim()),
 b:items(b),c:items(c).map(join),
 ka:[...ans[n][1].matchAll(/\)\s*([A-D])/g)].map(m=>m[1]),kb:nums(ans[n][2]),kc:nums(ans[n][3])}})}
@@ -28,7 +28,7 @@ function open1(t){$.innerHTML='';scrollTo(0,0);add('button','← Эхүүд').on
 add('button','▶ Сонсох').onclick=()=>say(t.text,.9);add('button','🐢 Удаан').onclick=()=>say(t.text,.6);add('button','■ Зогсоох').onclick=()=>speechSynthesis.cancel();
 add('p',t.text);
 add('h3','A. Зөв хариултыг сонго');
-t.a.forEach((x,i)=>{add('p',(i+1)+'. '+x.q);const box=add('div','');Object.keys(x.o).sort().forEach(k=>{const btn=add('button',k+'. '+x.o[k],box,'w');btn.onclick=()=>{[...box.children].forEach(c=>c.className='w');btn.className='w '+(k===t.ka[i]?'ok':'no')}})})});
+t.a.forEach((x,i)=>{add('p',(i+1)+'. '+x.q);const box=add('div','');Object.keys(x.o).sort().forEach(k=>{const btn=add('button',k+'. '+x.o[k],box,'w');btn.onclick=()=>{[...box.children].forEach(c=>c.className='w');btn.className='w '+(k===t.ka[i]?'ok':'no')}})});
 add('h3','B. Хоосон зайг нөх');add('p',t.bank.join(' · '));
 t.b.forEach((q,i)=>{add('p',(i+1)+'. '+join(q));const inp=add('input','');const out=add('p','');add('button','Шалгах').onclick=()=>{const good=norm(inp.value)===norm(t.kb[i]);inp.className=good?'ok':'no';out.textContent=good?'✓ Зөв':'✗ Зөв хариу: '+t.kb[i]}});
 add('h3','C. Өгүүлбэрээр бич');
